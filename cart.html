@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" data-vm-base />
+    <script>
+      (function () {
+        var el = document.querySelector('base[data-vm-base]');
+        var href = (el && el.getAttribute('href')) || '/';
+        window.VM_BASE_PATH = href.endsWith('/') ? href : href + '/';
+      })();
+    </script>
+    <title>Giỏ hàng &amp; Quản lý vé — VnExpress Marathon</title>
+    <meta
+      name="description"
+      content="Quản lý danh sách BIB chờ thanh toán, vé đã đăng ký và thanh toán đơn hàng VnExpress Marathon."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-vm-icon.svg" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body class="bg-vm-canvas text-vm-ink font-sans antialiased selection:bg-vm-brand selection:text-white">
+    <div id="vm-app-shell" class="min-h-screen flex flex-col">
+      <div id="vm-header-root"></div>
+      <main id="vm-cart-root" class="flex-1 min-w-0"></main>
+      <div id="vm-footer-root"></div>
+    </div>
+    <div id="vm-toast" class="fixed top-5 right-5 z-[90] hidden"></div>
+
+    <script src="assets/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/namespace.js"></script>
+    <script src="assets/js/core/icons.js"></script>
+    <script src="assets/js/core/storage.js"></script>
+
+    <script src="assets/js/data/events.data.js"></script>
+    <script src="assets/js/data/pricing.data.js"></script>
+    <script src="assets/js/data/runners.data.js"></script>
+    <script src="assets/js/data/content.data.js"></script>
+    <script src="assets/js/data/registration.data.js"></script>
+
+    <script src="assets/js/core/state.js"></script>
+    <script src="assets/js/services/api.service.js"></script>
+
+    <script src="assets/js/components/toast.js"></script>
+    <script src="assets/js/components/wireframe.js"></script>
+    <script src="assets/js/components/sponsor-logo.js"></script>
+    <script src="assets/js/components/header.js"></script>
+    <script src="assets/js/components/footer.js"></script>
+    <script src="assets/js/components/modals/auth-modal.js"></script>
+
+    <script src="assets/js/components/cart/unpaid-bibs.js"></script>
+    <script src="assets/js/components/cart/registered-bibs.js"></script>
+    <script src="assets/js/components/cart/cart-items.js"></script>
+    <script src="assets/js/components/cart/cart-summary.js"></script>
+    <script src="assets/js/components/cart/cart-modals.js"></script>
+
+    <script src="assets/js/pages/cart.js"></script>
+  </body>
+</html>
